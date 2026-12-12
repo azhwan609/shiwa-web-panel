@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: shiwa-web-panel
+    runtime: static
+    branch: main
+    buildCommand: echo 'Shiwa Web Panel static site ready'
+    staticPublishPath: .
