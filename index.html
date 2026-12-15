@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shiwa Web Panel — Robot Browser</title>
+<title>Shiwa Web Panel — Robot Browser</title><link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
 <meta name="description" content="Web version of the Shiwa/Shado Telegram robot browser panel: search, Telegram Web, Instagram, Google, GitHub and Composio.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -17,6 +17,17 @@ body{background:radial-gradient(60% 42% at 50% 0%,rgba(198,97,63,.2),transparent
 h2{font-size:19px;margin-bottom:8px}.muted{color:var(--muted);line-height:1.9;font-size:13.5px}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(198,97,63,.13);border:1px solid rgba(198,97,63,.55);font-size:12px;font-weight:700;color:var(--accent2)}.pill i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .pill.on{background:rgba(120,200,140,.13);color:var(--green);border-color:rgba(120,200,140,.35)}.pill.on i{background:#78c88c}
+/* manuss23.html VPN control, scoped to prevent collisions with the panel */
+.vpn-void{position:relative;display:flex;flex-direction:column;align-items:center;filter:url("#vpn-goo");margin:40px 0 18px;transform:scale(.75);transform-origin:center}
+.vpn-void .singularity{position:absolute;bottom:35px;width:45px;height:45px;background:#000;border-radius:50%;opacity:0;display:flex;align-items:center;justify-content:center;transition:all .6s cubic-bezier(.34,1.56,.64,1);transform:translateY(30px) scale(.1)}
+.vpn-void .content{opacity:0;transition:.3s;color:#fff;font-family:Orbitron,Syncopate,system-ui,sans-serif;font-size:.9rem;font-weight:700;letter-spacing:5px;text-shadow:0 0 10px #fff,0 0 20px #00ffff;transform:scale(.9)}
+.vpn-void .event-horizon{position:relative;z-index:2;padding:14px 28px;background:#000;color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:Syncopate,system-ui,sans-serif;font-weight:900;font-size:.75rem;letter-spacing:2px;transition:.3s;box-shadow:0 0 0 rgba(255,255,255,0)}
+.vpn-void:hover .singularity{opacity:1;width:135px;height:60px;border-radius:16px;transform:translateY(-45px) scale(1)}
+.vpn-void:hover .content{opacity:1;transition-delay:.4s}
+.vpn-void:hover .event-horizon{box-shadow:0 0 30px rgba(255,255,255,.2);transform:scale(.95);letter-spacing:5px}
+.vpn-void .singularity::before{content:"";position:absolute;inset:-5px;border-radius:inherit;background:linear-gradient(45deg,#ff00ff,#00ffff,#ff00ff);z-index:-1;filter:blur(10px);animation:vpn-rotate 2s linear infinite;opacity:0;transition:.5s}
+.vpn-void:hover .singularity::before{opacity:.7}
+@keyframes vpn-rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 input,select{width:100%;margin-top:12px;padding:15px;border-radius:14px;border:1px solid var(--line);background:#111110;color:#f2f0eb;font-size:15px;font-family:inherit}
 button,a.btn{appearance:none;display:inline-block;text-align:center;border:1px solid var(--line);background:#20201e;color:#f2f0eb;border-radius:14px;padding:14px 16px;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;font-family:inherit}
 .primary{background:var(--accent);border-color:var(--accent);color:#fff;width:100%;margin-top:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
@@ -2135,7 +2146,7 @@ button,a.btn{appearance:none;display:inline-block;text-align:center;border:1px s
 </style></head><body><div class="background-layer" aria-hidden="true"><div id="stars"></div><div id="stars2"></div><div id="stars3"></div></div><div class="wrap">
 <div class="topbar"><i></i> SHIWA WEB PANEL</div>
 <div class="hero"><div class="welcome">WELCOME</div><div class="clock" id="clock">--:--:--</div><p class="sub">نسخه وب پنل ربات مرورگر شیوا — همون پنل داخل تلگرام، حالا روی وب عمومی.<br>سرچ کن، تلگرام وب رو باز کن، یا مستقیم برو سراغ اینستاگرام، گوگل، گیت‌هاب و Composio.</p></div>
-<div class="card"><h2>🛡️ اتصال امن سروری</h2><p class="muted">وقتی این صفحه باز می‌شه، وضعیت ایجنت سروری به‌صورت خودکار چک می‌شه — همون سروری که ربات تلگرامت روش کار می‌کنه.</p><div class="row"><span class="pill" id="vpnPill"><i></i><span id="vpnText">در حال بررسی اتصال امن…</span></span><button id="recheck" type="button">بررسی دوباره</button></div><p class="note">نکته صادقانه: هیچ وب‌سایتی نمی‌تواند VPN گوشی یا کامپیوتر شما را خودکار روشن کند؛ این چراغ یعنی اتصال امن همین پنل با سرور ایجنت (HTTPS). برای VPN دستگاه، VPN خودتان را روشن کنید.</p></div>
+<div class="card"><h2>🛡️ اتصال امن سروری</h2><p class="muted">وقتی این صفحه باز می‌شه، وضعیت ایجنت سروری به‌صورت خودکار چک می‌شه — همون سروری که ربات تلگرامت روش کار می‌کنه.</p><div class="row"><div class="vpn-void" aria-label="وضعیت اتصال VPN"><div class="singularity"><div class="content"><span id="vpnText" class="glitch-text">VPN ON</span><div class="particles"></div></div></div><button class="event-horizon" id="vpnButton" type="button">VPN ON</button><svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="display:block;width:0;height:0"><defs><filter id="vpn-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></defs></svg></div><button id="recheck" type="button">بررسی دوباره</button></div><p class="note">نکته صادقانه: هیچ وب‌سایتی نمی‌تواند VPN گوشی یا کامپیوتر شما را خودکار روشن کند؛ این چراغ یعنی اتصال امن همین پنل با سرور ایجنت (HTTPS). برای VPN دستگاه، VPN خودتان را روشن کنید.</p></div>
 <div class="card"><h2>🔎 سرچ سریع</h2><p class="muted">عبارتت رو بنویس و موتور جستجو رو انتخاب کن. برای سرچ داخل تلگرام، دکمه Telegram Web رو بزن و بعد از ورود، سرچ بالای خود تلگرام رو استفاده کن.</p><form id="searchForm"><input id="q" type="search" placeholder="چی سرچ کنم؟" autocomplete="off"><select id="engine"><option value="google">Google</option><option value="bing">Bing</option><option value="ddg">DuckDuckGo</option></select><button class="primary" type="submit">جستجو در مرورگر</button></form><div class="row"><a class="btn" href="https://web.telegram.org/" target="_blank" rel="noopener">✈️ باز کردن Telegram Web و سرچ داخل تلگرام</a></div></div>
 <div class="card"><h2>🌐 باز کردن با مرورگر</h2><p class="muted">هر آدرسی رو وارد کن تا مثل دکمه Open robot browser ربات، مستقیم توی مرورگرت باز بشه.</p><form id="openForm"><input id="url" type="text" inputmode="url" placeholder="example.com" autocomplete="off"><button class="primary" type="submit">باز کردن با مرورگر</button></form></div>
 <div class="card"><h2>🧰 قسمت‌های پنل</h2><div class="grid">
@@ -2151,8 +2162,8 @@ button,a.btn{appearance:none;display:inline-block;text-align:center;border:1px s
 <footer>Shiwa Web Panel • ساخته‌شده از روی پنل ربات @ShiwaCoreBot<br>هیچ نام کاربری یا پسوردی در این صفحه جمع‌آوری یا ذخیره نمی‌شود.</footer></div>
 <script>
 function tick(){var d=new Date();function p(n){return String(n).padStart(2,'0')}document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}tick();setInterval(tick,1000);
-var pill=document.getElementById('vpnPill'),vpnText=document.getElementById('vpnText');
-async function checkServer(){pill.classList.remove('on');vpnText.textContent='در حال بررسی اتصال امن…';try{var c=new AbortController();setTimeout(function(){c.abort()},15000);var r=await fetch('https://shado-agent.onrender.com/health',{signal:c.signal});var d=await r.json();if(r.ok&&d.ok){pill.classList.add('on');vpnText.textContent='اتصال امن سروری روشن است — Agent آماده';return}}catch(e){}vpnText.textContent='سرور در حال بیدار شدن است — چند ثانیه دیگر دوباره بررسی کن'}
+var vpnButton=document.getElementById('vpnButton'),vpnText=document.getElementById('vpnText');
+async function checkServer(){vpnButton.classList.remove('connected');vpnButton.textContent='VPN CHECK';vpnText.textContent='CHECKING';try{var c=new AbortController();setTimeout(function(){c.abort()},15000);var r=await fetch('https://shado-agent.onrender.com/health',{signal:c.signal});var d=await r.json();if(r.ok&&d.ok){vpnButton.classList.add('connected');vpnButton.textContent='VPN ON';vpnText.textContent='VPN ON';return}}catch(e){}vpnButton.classList.remove('connected');vpnButton.textContent='VPN OFF';vpnText.textContent='VPN OFF'}
 document.getElementById('recheck').addEventListener('click',checkServer);checkServer();
 document.getElementById('searchForm').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('q').value.trim();if(!q)return;var en=document.getElementById('engine').value;var u=en==='bing'?'https://www.bing.com/search?q=':en==='ddg'?'https://duckduckgo.com/?q=':'https://www.google.com/search?q=';window.open(u+encodeURIComponent(q),'_blank','noopener')});
 document.getElementById('openForm').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('url').value.trim();if(!v)return;if(!/^https?:\/\//i.test(v))v='https://'+v;window.open(v,'_blank','noopener')});
